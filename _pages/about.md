@@ -10,10 +10,12 @@ redirect_from:
 
 <div class="lang-en" markdown="1">
 
+
+
 # Researcher at Zhongguancun Academy
 My current research interests include:
-- AI-driven 3D geometric representations, data-physics hybrid modeling, and their applications in 2C (world models) and 2B (CAD/CAE) scenarios, including surrogate simulators, generative models, and inverse design (3D reconstruction, PDE-constrained optimization)
-- STEM foundation models, multi-modal models, generative models and inverse design
+- Spatial Intelligence: AI-driven 3D geometric representations, data-physics hybrid modeling, and their applications in 2C (world models) and 2B (CAD/CAE) scenarios
+- STEM foundation models, multi-modal models, generative models, inverse design and agentic workflows
 - Physics of AI
 
 # 2017–2025, Huawei Noah's Ark Lab
@@ -72,6 +74,8 @@ From a research perspective, we proposed the first learning-based end-to-end PDE
 </table>
 
 # 2008–2017, B.S. and Ph.D., Department of Electronic Engineering, Tsinghua University
+- Resource Allocation and Optimal Scheduling in Communication Systems
+- Network Information Theory and Network Coding
 
 </div>
 
@@ -79,8 +83,8 @@ From a research perspective, we proposed the first learning-based end-to-end PDE
 
 # 现任北京中关村学院研究员
 目前的研究兴趣包括：
-- AI 驱动的三维几何表征、数据与机理混合驱动的物理建模，及其在2C（世界模型）与2B（CAD/CAE）场景中的应用，包括代理仿真器、生成模型与逆向设计（三维重建、PDE约束优化）
-- STEM 基础模型、多模态模型、生成模型、逆向设计
+- 空间智能：AI 驱动的三维几何表征、数据与机理混合驱动的物理建模，及其在2C（世界模型）与2B（CAD/CAE）场景中的应用
+- 面向STEM的基础模型、多模态模型、生成模型、逆向设计、智能体
 - Physics of AI
 
 # 2017-2025年，曾就职于华为诺亚方舟实验室
@@ -139,5 +143,7 @@ From a research perspective, we proposed the first learning-based end-to-end PDE
 </table>
 
 # 2008-2017年，于清华大学电子工程系取得本科和博士学位
+- 通信系统中的资源分配与最优调度问题
+- 网络信息论与网络编码
 
 </div>
