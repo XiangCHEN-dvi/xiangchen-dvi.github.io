@@ -1,6 +1,7 @@
 ---
 layout: archive
 title: "Presentations"
+show_title: false
 permalink: /presentations/
 author_profile: true
 ---

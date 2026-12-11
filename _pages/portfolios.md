@@ -1,6 +1,7 @@
 ---
 layout: archive
 title: "Portfolios"
+show_title: false
 permalink: /portfolios/
 author_profile: true
 ---

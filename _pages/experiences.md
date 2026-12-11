@@ -1,6 +1,7 @@
 ---
 layout: archive
 title: "Experiences"
+show_title: false
 permalink: /experiences/
 author_profile: true
 ---
