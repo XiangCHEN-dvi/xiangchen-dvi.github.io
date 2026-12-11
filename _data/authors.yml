@@ -1,18 +1,8 @@
 # Authors
 
 Name Name:
-  name        : "Name Name"
-  uri         : "https://name.com"
-  email       : "name@name.com"
-  bio         : "This is the first name."
-  avatar      : "bio-photo-2.jpg"
-  twitter     : "name"
-  google_plus : "Name"
-
-Name2 Name2:
-  name        : "Name2 Name2"
-  email       : "name2@name2.com"
-  bio         : "I ordered what?"
-  avatar      : "bio-photo.jpg"
-  twitter     : "name2"
-  google_plus : "Name"
+  name        : "Xiang CHEN"
+  uri         : "https://xiangchen-dvi.github.io/"
+  email       : "xiangchen.ai@outlook.com"
+  bio         : "AI for Physical Simulation and Inverse Design."
+  twitter     : "xiang_chen_dvi"

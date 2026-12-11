@@ -16,7 +16,7 @@ let determineComputedTheme = () => {
   if (themeSetting != "system") {
     return themeSetting;
   }
-  return (userPref && userPref("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 };
 
 // detect OS/browser preference
@@ -93,34 +93,35 @@ window.positionLangToggle = () => {
    Plotly integration script so that Markdown codeblocks will be rendered
    ========================================================================== */
 
-// Read the Plotly data from the code block, hide it, and render the chart as new node. This allows for the 
-// JSON data to be retrieve when the theme is switched. The listener should only be added if the data is 
-// actually present on the page.
-let plotlyElements = document.querySelectorAll("pre>code.language-plotly");
-if (plotlyElements.length > 0) {
-  document.addEventListener("readystatechange", () => {
-    if (document.readyState === "complete") {
-      import("./theme.js").then(({ plotlyDarkLayout, plotlyLightLayout }) => {
-        plotlyElements.forEach((elem) => {
-          // Parse the Plotly JSON data and hide it
-          var jsonData = JSON.parse(elem.textContent);
-          elem.parentElement.classList.add("hidden");
+async function renderPlotlyCharts(codeBlocks) {
+  const [{ plotlyDarkLayout, plotlyLightLayout }] = await Promise.all([
+    import("./theme.js"),
+    import("../plotly/plotly.min.js"),
+  ]);
+  const theme = determineComputedTheme() === "dark" ? plotlyDarkLayout : plotlyLightLayout;
 
-          // Add the Plotly node
-          let chartElement = document.createElement("div");
-          elem.parentElement.after(chartElement);
-
-          // Set the theme for the plot and render it
-          const theme = (determineComputedTheme() === "dark") ? plotlyDarkLayout : plotlyLightLayout;
-          if (jsonData.layout) {
-            jsonData.layout.template = (jsonData.layout.template) ? { ...theme, ...jsonData.layout.template } : theme;
-          } else {
-            jsonData.layout = { template: theme };
-          }
-          Plotly.react(chartElement, jsonData.data, jsonData.layout);
-        });
+  await Promise.all(codeBlocks.map(async (codeBlock) => {
+    const source = codeBlock.parentElement;
+    const chart = document.createElement("div");
+    try {
+      const { data, layout = {} } = JSON.parse(codeBlock.textContent);
+      source.after(chart);
+      await window.Plotly.react(chart, data, {
+        ...layout,
+        template: { ...theme, ...layout?.template },
       });
+      source.classList.add("hidden");
+    } catch (error) {
+      chart.remove();
+      console.error("Could not render Plotly chart", error);
     }
+  }));
+}
+
+const plotlyBlocks = Array.from(document.querySelectorAll("pre > code.language-plotly"));
+if (plotlyBlocks.length > 0) {
+  renderPlotlyCharts(plotlyBlocks).catch((error) => {
+    console.error("Could not load Plotly", error);
   });
 }
 

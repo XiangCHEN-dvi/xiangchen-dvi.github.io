@@ -1,6 +1,6 @@
 ---
 layout: archive
-title: ""
+title: "Publications"
 permalink: /publications/
 author_profile: true
 ---
@@ -39,7 +39,7 @@ author_profile: true
   IEEE International Conference on Communications (ICC), pages 1–6. IEEE, 2017.
 - Delay-Optimal Probabilistic Scheduling for Low-Complexity Wireless Links with Fixed Modulation and Coding: A Cross-Layer Design.<br>
   **Xiang Chen** and Wei Chen.<br>
-  IEEE Transactions on Vehicular Technology, 65(10):8036–8051, 2015.
+  IEEE Transactions on Vehicular Technology, 65(10):8036–8051, 2016.
 - Joint Channel-Buffer Aware Energy-Efficient Scheduling over Fading Channels with Short Coherent Time.<br>
   **Xiang Chen** and Wei Chen.<br>
   IEEE International Conference on Communications (ICC), pages 2810–2815. IEEE, 2015.

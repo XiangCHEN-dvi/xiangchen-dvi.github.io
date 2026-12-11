@@ -1,6 +1,6 @@
 ---
 layout: archive
-title: ""
+title: "Presentations"
 permalink: /presentations/
 author_profile: true
 ---
@@ -10,7 +10,7 @@ author_profile: true
 <div class="lang-en" markdown="1">
 
 Llamanujan: An LLM-Based Mathematical Conjecture Generation System
-- 2026.10.17: ICAIS 2026 [[extended abstract]](https://openreview.net/attachment?id=1d8ezqy93n&name=pdf)[[poster]](https://openreview.net/attachment?id=1d8ezqy93n&name=poster)
+- 2026.10.17: ICAIS 2026 [[extended abstract]](/files/llamanujan_extended_abstract_icais_2026.pdf)[[poster]](/files/llamanujan_poster_icais_2026.pdf)
 
 The Rise and Fall of Differentiable Programming, and Where It Heads To
 - 2026.05.15: Singularity Science Conference — Boundary-Breaking AI×Math
@@ -25,7 +25,7 @@ AI for Scientific Computing: Technology Frontiers and Industrial Application
 <div class="lang-zh" markdown="1">
 
 《Llamanujan: An LLM-Based Mathematical Conjecture Generation System》
-- 2026.10.17：ICAIS 2026 [[extended abstract]](https://openreview.net/attachment?id=1d8ezqy93n&name=pdf)[[poster]](https://openreview.net/attachment?id=1d8ezqy93n&name=poster)
+- 2026.10.17：ICAIS 2026 [[extended abstract]](/files/llamanujan_extended_abstract_icais_2026.pdf)[[poster]](/files/llamanujan_poster_icais_2026.pdf)
 
 《可微编程的起落以及何去何从》
 - 2026.05.15：奇点科学会议—破界AI×Math

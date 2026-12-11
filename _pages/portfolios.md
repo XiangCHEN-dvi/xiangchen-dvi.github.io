@@ -1,6 +1,6 @@
 ---
 layout: archive
-title: ""
+title: "Portfolios"
 permalink: /portfolios/
 author_profile: true
 ---
