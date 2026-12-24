@@ -4,24 +4,30 @@
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
       <nav id="site-nav" class="greedy-nav">
-        <button class="greedy-nav__toggle" type="button"><span class="navicon"></span></button>
-        <div id="lang-toggle" class="lang-toggle">
-          <div class="lang-switch" role="group" aria-label="Switch language">
-            <button type="button" class="lang-switch__btn" data-lang="en">EN</button>
-            <button type="button" class="lang-switch__btn" data-lang="zh">中</button>
-          </div>
-        </div>
         <ul class="visible-links">
           {% for link in site.data.navigation.main %}
-            {% if link.url contains 'http' %}
-              {% assign domain = '' %}
-            {% else %}
-              {% assign domain = base_path %}
-            {% endif %}
-            <li class="masthead__menu-item{% if link.persist %} persist{% endif %}"><a href="{{ domain }}{{ link.url }}" data-title-en="{{ link.title }}" data-title-zh="{{ link.title_zh | default: link.title }}">{{ link.title }}</a></li>
+            {% assign target = link.url | prepend: lang_prefix | relative_url %}
+            {% if link.url contains '://' %}{% assign target = link.url %}{% endif %}
+            <li class="masthead__menu-item{% if link.persist %} persist{% endif %}"><a href="{{ target }}">{% if lang == 'zh-CN' %}{{ link.title_zh | default: link.title }}{% else %}{{ link.title }}{% endif %}</a></li>
           {% endfor %}
         </ul>
-        <ul class="hidden-links hidden"></ul>
+        <div id="lang-toggle" class="lang-toggle">
+          {% if lang == 'zh-CN' %}
+            {% assign switch_url = en_page.url | default: '/' %}
+            {% assign switch_lang = 'en' %}
+            {% assign switch_label = '切换到英文' %}
+          {% else %}
+            {% assign switch_url = zh_page.url | default: '/zh/' %}
+            {% assign switch_lang = 'zh-CN' %}
+            {% assign switch_label = 'Switch to Chinese' %}
+          {% endif %}
+          <a class="lang-switch" href="{{ switch_url | relative_url }}" hreflang="{{ switch_lang }}" aria-label="{{ switch_label }}">
+            <span class="lang-switch__btn" lang="en">EN</span>
+            <span class="lang-switch__btn" lang="zh-CN">中</span>
+          </a>
+        </div>
+        <button class="greedy-nav__toggle" type="button" aria-label="{% if lang == 'zh-CN' %}更多页面{% else %}More pages{% endif %}" aria-controls="more-links" aria-expanded="false"><span class="navicon"></span></button>
+        <ul id="more-links" class="hidden-links hidden"></ul>
       </nav>
     </div>
   </div>

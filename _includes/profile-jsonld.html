@@ -1,0 +1,47 @@
+{% assign person = site.author %}
+{% assign home_url = '/' | absolute_url %}
+{% assign profiles = "" | split: "," %}
+{% if person.googlescholar %}
+  {% assign profiles = profiles | push: person.googlescholar %}
+{% endif %}
+{% if person.github %}
+  {% assign github_url = 'https://github.com/' | append: person.github %}
+  {% assign profiles = profiles | push: github_url %}
+{% endif %}
+{% if person.twitter %}
+  {% assign twitter_url = 'https://twitter.com/' | append: person.twitter %}
+  {% assign profiles = profiles | push: twitter_url %}
+{% endif %}
+{% if person.zhihu %}
+  {% assign zhihu_url = 'https://www.zhihu.com/people/' | append: person.zhihu %}
+  {% assign profiles = profiles | push: zhihu_url %}
+{% endif %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "{% if en_path == '/' %}ProfilePage{% else %}WebPage{% endif %}",
+  "inLanguage": {{ lang | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "name": {{ page.title | append: " – " | append: display_name | jsonify }},
+  "description": {{ page.description | default: site.description | jsonify }},
+  "{% if en_path == '/' %}mainEntity{% else %}author{% endif %}": {
+    "@type": "Person",
+    "@id": {{ home_url | append: '#person' | jsonify }},
+    "name": {{ person.name | jsonify }},
+    "alternateName": {{ person.name_zh | jsonify }},
+    "url": {{ home_url | jsonify }},
+    "jobTitle": {{ person.job_title | jsonify }},
+    "worksFor": {
+      "@type": "Organization",
+      "name": {{ person.employer | jsonify }},
+      "alternateName": {{ person.employer_zh | jsonify }}
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": {{ person.alumni_of | jsonify }}
+    },
+    "knowsAbout": {{ person.knows_about | jsonify }},
+    "sameAs": {{ profiles | jsonify }}
+  }
+}
+</script>

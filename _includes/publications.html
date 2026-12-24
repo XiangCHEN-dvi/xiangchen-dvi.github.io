@@ -1,0 +1,12 @@
+{% for group in site.data.publications %}
+{% unless forloop.first %}<hr>{% endunless %}
+<ul>
+{% for paper in group.papers %}
+  <li>
+    <span lang="en">{{ paper.title | escape }}<br>
+    {{ paper.authors | markdownify | remove: '<p>' | remove: '</p>' | strip }}<br>
+    {{ paper.venue | escape }}</span>
+  </li>
+{% endfor %}
+</ul>
+{% endfor %}

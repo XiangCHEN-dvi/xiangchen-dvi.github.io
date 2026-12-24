@@ -3,9 +3,23 @@ layout: compress
 ---
 
 {% include base_path %}
+{% assign lang = page.lang | default: 'en' %}
+{% assign site_title = site.title %}
+{% assign display_name = site.author.name %}
+{% assign lang_prefix = '' %}
+{% assign en_path = page.url %}
+{% if lang == 'zh-CN' %}
+  {% assign site_title = site.title_zh %}
+  {% assign display_name = site.author.name_zh %}
+  {% assign lang_prefix = '/zh' %}
+  {% assign en_path = page.url | remove_first: '/zh' %}
+{% endif %}
+{% assign zh_path = en_path | prepend: '/zh' %}
+{% assign en_page = site.pages | where: 'url', en_path | first %}
+{% assign zh_page = site.pages | where: 'url', zh_path | first %}
 
 <!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js"{% if site.site_theme == "dark" %} data-theme="dark"{% endif %}>
+<html lang="{{ lang }}" class="no-js">
   <head>
     {% include head.html %}
     {% include head/custom.html %}

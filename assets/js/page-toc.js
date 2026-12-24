@@ -7,7 +7,7 @@ if (content) {
   toc.className = 'page-toc';
   toc.hidden = true;
   const details = document.createElement('details');
-  const desktop = matchMedia('(min-width: 1100px)');
+  const desktop = matchMedia('(min-width: 1200px)');
   details.open = desktop.matches;
   desktop.addEventListener('change', () => { details.open = desktop.matches; });
   const summary = document.createElement('summary');
@@ -29,6 +29,12 @@ if (content) {
     for (const entry of entries) {
       if (entry.heading.getBoundingClientRect().top <= offset + 16) current = entry;
     }
+    // Short final sections cannot always reach the top of the viewport.
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = entries.find(entry => entry.link.hash === location.hash &&
+        entry.heading.getBoundingClientRect().top >= offset - 2);
+      current = target || (scrollY > 0 ? entries[entries.length - 1] : current);
+    }
     for (const entry of entries) {
       if (entry === current) entry.link.setAttribute('aria-current', 'location');
       else entry.link.removeAttribute('aria-current');
@@ -46,7 +52,7 @@ if (content) {
   }
 
   function build() {
-    const label = document.documentElement.dataset.lang === 'zh' ? '目录' : 'On this page';
+    const label = document.documentElement.lang === 'zh-CN' ? '目录' : 'On this page';
     summary.textContent = label;
     nav.setAttribute('aria-label', label);
     const headings = [...content.querySelectorAll('h1, h2, h3, h4, h5, h6')].filter(heading =>
@@ -94,7 +100,6 @@ if (content) {
     });
     nav.append(root);
     updateOffset();
-    window.positionLangToggle?.();
   }
 
   // Capture clicks before the theme's global jQuery smooth-scroll handler.
@@ -105,13 +110,14 @@ if (content) {
     if (!entry) return;
     event.preventDefault();
     event.stopPropagation();
+    if (!desktop.matches) details.open = false;
     history.pushState(null, '', link.hash);
     entry.heading.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     if (!entry.heading.hasAttribute('tabindex')) entry.heading.setAttribute('tabindex', '-1');
     entry.heading.focus({ preventScroll: true });
+    scheduleUpdate();
   }, true);
 
-  new MutationObserver(build).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
   const masthead = document.querySelector('.masthead');
   if (masthead) new ResizeObserver(updateOffset).observe(masthead);
   window.addEventListener('scroll', scheduleUpdate, { passive: true });

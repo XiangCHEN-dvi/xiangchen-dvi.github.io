@@ -11,89 +11,39 @@ var $langToggle = $('#lang-toggle');
 var $vlinks = $('#site-nav .visible-links');
 var $hlinks = $('#site-nav .hidden-links');
 
-var breaks = [];
-
-function updateNav() {
-
-  if (typeof window.positionLangToggle === "function") {
-    window.positionLangToggle();
-  }
-
-  var langToggleReserve = 0;
-  if ($langToggle.length) {
-    var navRect = $nav[0].getBoundingClientRect();
-    var langRect = $langToggle[0].getBoundingClientRect();
-    langToggleReserve = navRect.right - langRect.left + 8;
-  }
-  var toggleBtnWidth = $btn.hasClass('hidden') ? 0 : $btn.outerWidth(true);
-  var availableSpace = $nav.width() - langToggleReserve - toggleBtnWidth;
-
-  // The visible list is overflowing the nav
-  if ($vlinks.width() > availableSpace) {
-
-    while ($vlinks.width() > availableSpace && $vlinks.children("*:not(.persist)").length > 0) {
-      // Record the width of the list
-      breaks.push($vlinks.width());
-
-      // Move item to the hidden list
-      $vlinks.children("*:not(.persist)").last().prependTo($hlinks);
-
-      toggleBtnWidth = $btn.hasClass('hidden') ? 0 : $btn.outerWidth(true);
-      if ($langToggle.length) {
-        var navRect = $nav[0].getBoundingClientRect();
-        var langRect = $langToggle[0].getBoundingClientRect();
-        langToggleReserve = navRect.right - langRect.left + 8;
-      }
-      availableSpace = $nav.width() - langToggleReserve - toggleBtnWidth;
-
-      // Show the dropdown btn
-      $btn.removeClass("hidden");
-    }
-
-    // The visible list is not overflowing
-  } else {
-
-    // There is space for another item in the nav
-    while (breaks.length > 0 && availableSpace > breaks[breaks.length - 1]) {
-      // Move the item to the visible list
-      $hlinks.children().first().appendTo($vlinks);
-      breaks.pop();
-    }
-
-    // Hide the dropdown btn if hidden list is empty
-    if (breaks.length < 1) {
-      $btn.addClass('hidden');
-      $btn.removeClass('close');
-      $hlinks.addClass('hidden');
-    }
-  }
-
-  // Keep counter updated
-  $btn.attr("count", breaks.length);
-
-  // update masthead height and the body/sidebar top padding
-  var mastheadHeight = $('.masthead').height();
-  $('body').css('padding-top', mastheadHeight + 'px');
-  if ($(".author__urls-wrapper button").is(":visible")) {
-    $(".sidebar").css("padding-top", "");
-  } else {
-    $(".sidebar").css("padding-top", mastheadHeight + "px");
-  }
-
+function setMenuOpen(open) {
+  $hlinks.toggleClass('hidden', !open);
+  $btn.toggleClass('close', open).attr('aria-expanded', String(open));
 }
 
-// Window listeners
+function updateNav() {
+  // Measure the current labels afresh, including after a language change.
+  $vlinks.append($hlinks.children());
+  $btn.addClass('hidden');
+  const gap = parseFloat(getComputedStyle($nav[0]).columnGap);
+  const available = $nav.width() - $langToggle.outerWidth() - gap;
+  if ($vlinks.outerWidth() > available) {
+    $btn.removeClass('hidden');
+    const remaining = available - $btn.outerWidth() - gap;
+    while ($vlinks.outerWidth() > remaining) {
+      const last = $vlinks.children(':not(.persist)').last();
+      if (!last.length) break;
+      last.prependTo($hlinks);
+    }
+  }
+  if (!$hlinks.children().length) setMenuOpen(false);
+  $btn.attr('count', $hlinks.children().length);
+  $('body').css('padding-top', $('.masthead').outerHeight());
+}
 
-$(window).on('resize', function () {
-  updateNav();
+$(window).on('resize load', updateNav);
+$btn.on('click', () => setMenuOpen($hlinks.hasClass('hidden')));
+$(document).on('click', event => {
+  if (!event.target.closest('#site-nav')) setMenuOpen(false);
 });
-screen.orientation.addEventListener("change", function () {
-  updateNav();
+$nav.on('keydown', event => {
+  if (event.key === 'Escape' && !$hlinks.hasClass('hidden')) {
+    setMenuOpen(false);
+    $btn.trigger('focus');
+  }
 });
-
-$btn.on('click', function () {
-  $hlinks.toggleClass('hidden');
-  $(this).toggleClass('close');
-});
-
-updateNav();
