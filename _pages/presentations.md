@@ -14,7 +14,7 @@ Llamanujan: An LLM-Based Mathematical Conjecture Generation System
 The Rise and Fall of Differentiable Programming, and Where It Heads To
 - 2026.05.15: Singularity Science Conference — Boundary-Breaking AI×Math
 
-AI for Scientific Computing: Technology Frontiers and Industrial Application
+AI for Scientific Computing: Technology Landscape and Industry Application [[public-zh]](/files/AI4ScientificComputing_public_zh.pdf)[[public-en]](/files/AI4ScientificComputing_public_en.pdf)
 - 2023.07.09: World Artificial Intelligence Conference (WAIC), Session on "Material Creation under the New Generation of AI"
 - 2024.01.22: Great Bay University AI4Math Seminar
 - 2026.03.17: Tsinghua University Yau Center — Zhongguancun Academy AI + Math Seminar
