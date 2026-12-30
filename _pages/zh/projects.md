@@ -17,7 +17,7 @@ author_profile: true
 # 工具与数据集
 
 - [numerical-diff](https://xiangchen-dvi.github.io/numerical-diff/)：基于运行轨迹数值干预和对齐的数值程序diff工具。
-- [3Dio](https://github.com/XiangCHEN-dvi/3Dio)（建设中）：3D 数据格式间的相互转化工具。
+- [geomio](https://xiangchen-dvi.github.io/geomio/)：不同 3D 数据格式间的通用转化工具，包括CAD、网格、点云、体素、场，等等。
 - [Ramanujan Dataset](https://github.com/XiangCHEN-dvi/Ramanujan-Dataset)（建设中）：jsonl 格式的拉马努金的数学成果汇总。
 
 # 分析与可视化
